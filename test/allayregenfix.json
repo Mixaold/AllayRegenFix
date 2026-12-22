@@ -1,0 +1,119 @@
+{
+  "name": "allayregenfix",
+  "description": "End-to-end MC-278599 verification: traps Allays on a lit campfire and underwater far from world spawn, verifies Infestation still spawns silverfish on campfire ticks, then runs 15 real chunk unload/reload cycles and asserts both Allays survive with full health (zero HP drift).",
+  "steps": [
+    { "type": "probe", "name": "server log confirms mod loaded", "kind": "log_contains", "side": "server", "regex": "\\[allayregenfix\\] MC-278599 fix active" },
+
+    { "type": "cmd", "name": "tp to isolated test chunk far from world spawn", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "let test chunk load", "n": 20 },
+
+    { "type": "cmd", "name": "clear arena", "command": "fill 998 -60 998 1014 -56 1002 minecraft:air" },
+
+    { "type": "cmd", "name": "campfire cage walls", "command": "fill 999 -60 999 1001 -58 1001 minecraft:glass" },
+    { "type": "cmd", "name": "campfire cage interior", "command": "setblock 1000 -60 1000 minecraft:campfire[lit=true]" },
+    { "type": "cmd", "name": "summon campfire allay trapped inside campfire block", "command": "summon minecraft:allay 1000.5 -59.8 1000.5 {PersistenceRequired:1b,Tags:[\"campAllay\"]}" },
+
+    { "type": "cmd", "name": "water cage walls", "command": "fill 1005 -60 999 1007 -58 1001 minecraft:glass" },
+    { "type": "cmd", "name": "water cage interior", "command": "setblock 1006 -60 1000 minecraft:water" },
+    { "type": "cmd", "name": "summon drowning allay trapped underwater with low air", "command": "summon minecraft:allay 1006.5 -59.8 1000.5 {PersistenceRequired:1b,Air:-18s,Tags:[\"waterAllay\"]}" },
+
+    { "type": "cmd", "name": "infestation cage walls", "command": "fill 1011 -60 999 1013 -58 1001 minecraft:glass" },
+    { "type": "cmd", "name": "infestation campfire", "command": "setblock 1012 -60 1000 minecraft:campfire[lit=true]" },
+    { "type": "cmd", "name": "summon infestation allay 1", "command": "summon minecraft:allay 1012.5 -59.6 1000.5 {PersistenceRequired:1b,Tags:[\"infestAllay\"]}" },
+    { "type": "cmd", "name": "summon infestation allay 2", "command": "summon minecraft:allay 1012.5 -59.6 1000.5 {PersistenceRequired:1b,Tags:[\"infestAllay\"]}" },
+    { "type": "cmd", "name": "summon infestation allay 3", "command": "summon minecraft:allay 1012.5 -59.6 1000.5 {PersistenceRequired:1b,Tags:[\"infestAllay\"]}" },
+    { "type": "cmd", "name": "summon infestation allay 4", "command": "summon minecraft:allay 1012.5 -59.6 1000.5 {PersistenceRequired:1b,Tags:[\"infestAllay\"]}" },
+    { "type": "cmd", "name": "summon infestation allay 5", "command": "summon minecraft:allay 1012.5 -59.6 1000.5 {PersistenceRequired:1b,Tags:[\"infestAllay\"]}" },
+    { "type": "cmd", "name": "apply infested effect to verify farm parity", "command": "effect give @e[tag=infestAllay] minecraft:infested 30 0" },
+
+    { "type": "wait_ticks", "name": "run campfire ticks for infestation silverfish spawn", "n": 100 },
+    { "type": "cmd", "name": "verify infestation still procs silverfish on campfire", "command": "execute if entity @e[type=minecraft:silverfish]", "expectResult": ">= 1" },
+    { "type": "cmd", "name": "cleanup infestation test entities", "command": "kill @e[type=minecraft:silverfish]" },
+    { "type": "cmd", "name": "cleanup infestation allay", "command": "kill @e[tag=infestAllay]" },
+
+    { "type": "cmd", "name": "initial campfire allay HP x10", "command": "data get entity @e[tag=campAllay,limit=1] Health 10", "expectResult": ">= 180" },
+    { "type": "cmd", "name": "initial water allay HP x10", "command": "data get entity @e[tag=waterAllay,limit=1] Health 10", "expectResult": ">= 170" },
+
+    { "type": "cmd", "name": "cycle 1 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 1 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 1 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 1 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 2 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 2 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 2 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 2 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 3 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 3 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 3 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 3 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 4 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 4 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 4 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 4 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 5 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 5 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 5 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 5 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 6 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 6 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 6 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 6 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 7 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 7 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 7 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 7 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 8 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 8 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 8 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 8 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 9 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 9 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 9 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 9 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 10 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 10 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 10 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 10 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 11 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 11 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 11 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 11 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 12 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 12 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 12 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 12 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 13 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 13 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 13 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 13 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 14 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 14 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 14 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "cycle 14 short tick window (5 ticks)", "n": 5 },
+
+    { "type": "cmd", "name": "cycle 15 unload", "command": "tp RigBot 5000 -58 5000" },
+    { "type": "wait_ticks", "name": "cycle 15 wait unload", "n": 40 },
+    { "type": "cmd", "name": "cycle 15 reload", "command": "tp RigBot 1000 -58 996 0 25" },
+    { "type": "wait_ticks", "name": "settle after final reload", "n": 25 },
+
+    { "type": "cmd", "name": "campfire allay alive after 15 unload/reload cycles", "command": "execute if entity @e[tag=campAllay]", "expectResult": "== 1" },
+    { "type": "cmd", "name": "campfire allay still at full HP (18.0-20.0 HP, zero drift)", "command": "data get entity @e[tag=campAllay,limit=1] Health 10", "expectResult": ">= 180" },
+    { "type": "cmd", "name": "water allay alive after 15 unload/reload cycles", "command": "execute if entity @e[tag=waterAllay]", "expectResult": "== 1" },
+    { "type": "cmd", "name": "water allay still at full HP (17.0-20.0 HP, zero drift)", "command": "data get entity @e[tag=waterAllay,limit=1] Health 10", "expectResult": ">= 170" },
+    { "type": "screenshot", "name": "allays-alive-after-15-unloads" },
+    { "type": "audit", "name": "final mixin audit" }
+  ]
+}

@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+.classpath
+.project
+
+# OS
+*.DS_Store
+
+# Fabric & Stonecutter
+run/
+run-prod/
+dist/
+versions/*/build/
+versions/*/.gradle/
+versions/*/src/
+.stonecutter-cache/
+
+# Local server verification caches & logs
+test/runs/
+test/server-cache/
+
+# Java crash dumps
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr

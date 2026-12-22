@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.allayregenfix.mixin",
+	"compatibilityLevel": "${compat_level}",
+	"mixins": [
+		"AllayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
