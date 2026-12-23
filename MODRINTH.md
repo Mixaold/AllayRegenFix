@@ -48,6 +48,7 @@ A regular campfire deals **1.0 HP every 10 ticks (2.0 HP/s)**, drowning deals **
 
 * Persists the Allay's 10-tick regeneration phase (`allay_regen_fix:regen_ticks`) in NBT instead of relying on unpersisted `Entity.tickCount`.
 * Persists the hurt invulnerability cooldown (`allay_regen_fix:damage_cooldown`) and `lastHurt` across chunk unloads.
+* Adds a gentle recovery margin (`+0.25 HP` per regen tick) **only** when a damaged Allay is taking regular campfire (`1.0 HP`) or drowning (`2.0 HP`) ticks with no other damage source for 3+ seconds — so pre-existing damage or brief silverfish cramming spikes slowly heal back to 20 HP while combat, soul campfires, lava, and continuous cramming stay strictly vanilla (`2.0 HP/s`).
 * Safely recovers pre-existing damaged Allays when first loaded on an existing world.
 
 ### Client vs Server
@@ -81,6 +82,7 @@ MIT — use it, fork it, put it in your modpack.
 
 * Сохраняет фазу 10-тикового регена эллая в NBT вместо сбрасываемого `Entity.tickCount`.
 * Сохраняет `invulnerableTime` / `damageCooldownTime` и `lastHurt` при выгрузке чанка.
+* Добавляет мягкий дохил (`+0.25 HP` за тик регена) **только** когда подбитый эллай спокойно сидит на обычном костре (`1.0 HP`) или под водой (`2.0 HP`) без другого урона 3+ секунды — благодаря этому старые раны или кратковременный cramming при спавне чешуйниц постепенно отхиливаются обратно до 20 HP, а бой, костры душ, лава и постоянный cramming остаются строго ванильными (`2.0 HP/с`).
 * **Фермы на зелье заражения (Infestation) работают на 100% без изменений** — эллай продолжает получать урон от костра каждые 10 тиков, никакого искусственного бессмертия.
 * Костры душ, лава и урон от мобов/игроков работают полностью по-ванильному.
 

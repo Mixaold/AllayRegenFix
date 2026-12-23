@@ -1,6 +1,6 @@
 mod.id = "allayregenfix"
 mod.name = "Allay Regen Fix"
-mod.version = "1.0.0"
+mod.version = "1.0.1"
 mod.group = "net.allayregenfix"
 
 deps.fabric_loader = "0.19.3"

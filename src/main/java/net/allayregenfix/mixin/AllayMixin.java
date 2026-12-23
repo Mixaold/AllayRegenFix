@@ -1,6 +1,8 @@
 package net.allayregenfix.mixin;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.animal.allay.Allay;
@@ -37,6 +39,12 @@ public abstract class AllayMixin extends PathfinderMob {
 	private static final int MAX_DAMAGE_COOLDOWN_TICKS = 20;
 
 	@Unique
+	private static final int NON_AMBIENT_RECOVERY_DELAY_TICKS = 60;
+
+	@Unique
+	private static final float AMBIENT_RECOVERY_BONUS_HP = 0.25F;
+
+	@Unique
 	private static final String NBT_REGEN_TICKS = "allay_regen_fix:regen_ticks";
 
 	@Unique
@@ -47,6 +55,9 @@ public abstract class AllayMixin extends PathfinderMob {
 
 	@Unique
 	private int allayRegenFix$regenTicks;
+
+	@Unique
+	private int allayRegenFix$nonAmbientCooldown;
 
 	protected AllayMixin(EntityType<? extends PathfinderMob> type, Level level) {
 		super(type, level);
@@ -72,13 +83,41 @@ public abstract class AllayMixin extends PathfinderMob {
 		if (!(this.level() instanceof ServerLevel) || !this.isAlive()) {
 			return;
 		}
+
+		DamageSource lastSource = this.getLastDamageSource();
+		boolean ambientCampfireOrDrown = false;
+		if (lastSource != null) {
+			boolean regularCampfire = lastSource.is(DamageTypes.CAMPFIRE) && this.lastHurt <= 1.0F;
+			boolean drowning = lastSource.is(DamageTypes.DROWN) && this.lastHurt <= 2.0F;
+			if (regularCampfire || drowning) {
+				ambientCampfireOrDrown = true;
+			} else {
+				// Any non-ambient hazard (combat, soul campfire 2.0F, lava, cramming 6.0F, arrows, etc.)
+				// keeps regeneration strictly at vanilla 1.0 HP / 10 ticks (2.0 HP/s).
+				this.allayRegenFix$nonAmbientCooldown = NON_AMBIENT_RECOVERY_DELAY_TICKS;
+			}
+		}
+
+		if (this.allayRegenFix$nonAmbientCooldown > 0) {
+			this.allayRegenFix$nonAmbientCooldown--;
+		}
+
 		this.allayRegenFix$regenTicks++;
 		if (this.allayRegenFix$regenTicks >= ALLAY_REGEN_INTERVAL_TICKS) {
 			this.allayRegenFix$regenTicks = 0;
+			float healAmount = 1.0F;
+			// Only when damaged and peacefully taking regular campfire (1.0F) or drowning (2.0F) ticks
+			// with no other damage source for 3+ seconds, add a gentle +0.25 HP recovery margin so
+			// pre-existing damage or brief silverfish cramming spikes can slowly heal back to full HP.
+			if (ambientCampfireOrDrown
+				&& this.allayRegenFix$nonAmbientCooldown == 0
+				&& this.getHealth() < this.getMaxHealth()) {
+				healAmount = 1.0F + AMBIENT_RECOVERY_BONUS_HP;
+			}
 			//? if >=26.4 {
-			/*this.healNaturally(1.0F);*/
+			/*this.healNaturally(healAmount);*/
 			//? } else {
-			this.heal(1.0F);
+			this.heal(healAmount);
 			//? }
 		}
 	}

@@ -51,13 +51,14 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.withType<ProcessResources>().configureEach {
+    val minLoader = if (unobfuscated) "0.18.0" else "0.16.0"
     val props = mapOf(
         "id" to modId,
         "name" to modName,
         "version" to modVersion,
         "minecraft" to mcCompat,
         "java" to ">=$javaRelease",
-        "loader" to fabricLoader,
+        "loader" to minLoader,
         "compat_level" to if (javaRelease >= 25) "JAVA_25" else "JAVA_21"
     )
     inputs.properties(props)

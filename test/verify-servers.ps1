@@ -173,14 +173,24 @@ try {
     Send-Cmd "setblock 1006 -60 1000 minecraft:water"
     Send-Cmd 'summon minecraft:allay 1006.5 -59.6 1000.5 {PersistenceRequired:1b,Air:-18s,Tags:["waterAllay"]}'
 
-    # Remove unused infestation cage (hostile silverfish instantly despawn on 0-player servers);
-    # instead verify campfire hits actively fire by reading persisted damage_cooldown (> 0) and Health (19.0f/20.0f).
-    Start-Sleep -Milliseconds 1500
+    # Damaged campfire Allay (starts at 10.0 HP: v1.0.1 must gently heal it back up on regular campfire!)
+    Send-Cmd "fill 1011 -60 999 1013 -58 1001 minecraft:glass"
+    Send-Cmd "setblock 1012 -60 1000 minecraft:campfire[lit=true]"
+    Send-Cmd 'summon minecraft:allay 1012.5 -59.6 1000.5 {PersistenceRequired:1b,Health:10.0f,Tags:["recoverAllay"]}'
+
+    # Soul campfire Allay (must STILL die like vanilla - proves zero artificial immortality!)
+    Send-Cmd "fill 1017 -60 999 1019 -58 1001 minecraft:glass"
+    Send-Cmd "setblock 1018 -60 1000 minecraft:soul_campfire[lit=true]"
+    Send-Cmd 'summon minecraft:allay 1018.5 -59.6 1000.5 {PersistenceRequired:1b,Health:10.0f,Tags:["soulAllay"]}'
+
+    # Wait 6s so soulAllay dies (4 HP/s - 2 HP/s = -2 HP/s -> 10 HP dies in 5s) and recoverAllay starts climbing!
+    Start-Sleep -Milliseconds 6500
 
     Send-Cmd "say MARK_BEFORE"
     Send-Cmd "data get entity @e[tag=campAllay,limit=1] Health"
     Send-Cmd "data get entity @e[tag=waterAllay,limit=1] Health"
-    Send-Cmd 'data get entity @e[tag=campAllay,limit=1] "allay_regen_fix:damage_cooldown"'
+    Send-Cmd "data get entity @e[tag=recoverAllay,limit=1] Health"
+    Send-Cmd "execute if entity @e[tag=soulAllay]"
     Start-Sleep -Milliseconds 300
 
     Write-Output "[$Mc/$Label] Running $Cycles real chunk unload/reload cycles..."
@@ -198,7 +208,7 @@ try {
     Send-Cmd "say MARK_AFTER"
     Send-Cmd "execute if entity @e[tag=campAllay]"
     Send-Cmd "data get entity @e[tag=campAllay,limit=1] Health"
-    Send-Cmd 'data get entity @e[tag=campAllay,limit=1] "allay_regen_fix:damage_cooldown"'
+    Send-Cmd "data get entity @e[tag=recoverAllay,limit=1] Health"
     Send-Cmd "execute if entity @e[tag=waterAllay]"
     Send-Cmd "data get entity @e[tag=waterAllay,limit=1] Health"
     Start-Sleep -Milliseconds 500
