@@ -2,7 +2,7 @@
 	"required": true,
 	"minVersion": "0.8",
 	"package": "net.allayregenfix.mixin",
-	"compatibilityLevel": "${compat_level}",
+	"compatibilityLevel": "${compat_level}"${refmap_entry},
 	"mixins": [
 		"AllayMixin"
 	],

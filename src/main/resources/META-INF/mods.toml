@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="${loader_range}"
+license="MIT"
+issueTrackerURL="https://github.com/Mixaold/AllayRegenFix/issues"
+
+[[mods]]
+modId="${id}"
+version="${version}"
+displayName="${name}"
+displayURL="https://github.com/Mixaold/AllayRegenFix"
+authors="Mixaold"
+displayTest="IGNORE_ALL_VERSION"
+description='''Fixes MC-278599: Allays dying on campfires or underwater after chunk unload/reload cycles by persisting their regeneration timer and damage cooldown across chunk saves.'''
+
+[[dependencies.${id}]]
+    modId="${loader_id}"
+    mandatory=true
+    versionRange="${loader_dep_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft}"
+    ordering="NONE"
+    side="BOTH"

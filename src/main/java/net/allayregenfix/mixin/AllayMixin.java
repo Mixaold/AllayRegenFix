@@ -2,7 +2,9 @@ package net.allayregenfix.mixin;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+//? if >=1.20 {
 import net.minecraft.world.damagesource.DamageTypes;
+//? }
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.animal.allay.Allay;
@@ -80,15 +82,27 @@ public abstract class AllayMixin extends PathfinderMob {
 
 	@Inject(method = "aiStep", at = @At("TAIL"))
 	private void allayRegenFix$tickPersistedRegen(CallbackInfo ci) {
+		//? if >=1.20 {
 		if (!(this.level() instanceof ServerLevel) || !this.isAlive()) {
+		//? } else {
+		/*if (!(this.level instanceof ServerLevel) || !this.isAlive()) {*/
+		//? }
 			return;
 		}
 
 		DamageSource lastSource = this.getLastDamageSource();
 		boolean ambientCampfireOrDrown = false;
 		if (lastSource != null) {
+			//? if >=1.21 {
 			boolean regularCampfire = lastSource.is(DamageTypes.CAMPFIRE) && this.lastHurt <= 1.0F;
 			boolean drowning = lastSource.is(DamageTypes.DROWN) && this.lastHurt <= 2.0F;
+			//? } else if >=1.20 {
+			/*boolean regularCampfire = lastSource.is(DamageTypes.IN_FIRE) && this.lastHurt <= 1.0F;
+			boolean drowning = lastSource.is(DamageTypes.DROWN) && this.lastHurt <= 2.0F;*/
+			//? } else {
+			/*boolean regularCampfire = lastSource == DamageSource.IN_FIRE && this.lastHurt <= 1.0F;
+			boolean drowning = lastSource == DamageSource.DROWN && this.lastHurt <= 2.0F;*/
+			//? }
 			if (regularCampfire || drowning) {
 				ambientCampfireOrDrown = true;
 			} else {

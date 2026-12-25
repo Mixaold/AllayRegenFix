@@ -9,14 +9,16 @@
 | **Name** | Allay Regen Fix |
 | **Slug** | `allay-regen-fix` |
 | **Summary** | Fixes MC-278599: Allays no longer die on campfires or underwater after chunk unload/reload cycles — without breaking Infestation farms. |
-| **Type / Loader** | Mod / Fabric |
-| **Game versions** | 1.21–26.4.1 |
+| **Type / Loaders** | Mod / Fabric, Quilt, Forge, NeoForge |
+| **Game versions** | 1.19.2–26.4.1 (Allay was added in 1.19) |
 | **Client side** | **Optional** (Only needed for Singleplayer / LAN) |
 | **Server side** | **Required** (Server-only on multiplayer; vanilla clients join freely) |
 | **License** | MIT |
 | **Categories** | Game Mechanics, Mobs, Utility |
 
-**Зависимости:** Нет (зависит только от `fabricloader` — **Fabric API не требуется**).
+**Зависимости:** Нет (0 сторонних библиотек — **Fabric API / QSL / Architectury не требуются**).
+- Для **Quilt** (`1.19.2–26.4.1`) подходят сборки `-fabric.jar`.
+- Для **NeoForge 1.20.1** подходит сборка `+1.20.1-forge.jar` (проверено на живом сервере NeoForge `47.1.106`). Для `1.20.4–26.4.1` есть отдельные сборки `-neoforge.jar`.
 
 **Ссылки в форме:** Source code — `https://github.com/Mixaold/AllayRegenFix`, Issue tracker — `https://github.com/Mixaold/AllayRegenFix/issues`. Donation — Lava.top (`https://app.lava.top/en/mixaold1337?tabId=donate`) через «Other».
 
@@ -57,7 +59,7 @@ A regular campfire deals **1.0 HP every 10 ticks (2.0 HP/s)**, drowning deals **
 * **Singleplayer / LAN:** drop the `.jar` into your client's `mods/` folder — works automatically on the integrated server (and friends joining LAN don't need it).
 * **Safe on unmodded servers:** if installed on your client while joining a server without this mod, it does nothing client-side and never causes kicks or crashes.
 
-Fabric · Minecraft 1.21–26.4.1 · **No Fabric API required**
+Fabric · Quilt · Forge · NeoForge · Minecraft 1.19.2–26.4.1 · **Zero dependencies (no Fabric API required)**
 
 MIT — use it, fork it, put it in your modpack.
 
@@ -91,6 +93,6 @@ MIT — use it, fork it, put it in your modpack.
 * **Только сервер (мультиплеер):** просто закинь `.jar` в `mods/` сервера — ванильные клиенты заходят без установки мода.
 * **Одиночная игра / LAN:** закинь `.jar` в `mods/` клиента — работает автоматически на встроенном сервере.
 
-Fabric · Minecraft 1.21–26.4.1 · **Fabric API не требуется**
+Fabric · Quilt · Forge · NeoForge · Minecraft 1.19.2–26.4.1 · **Без зависимостей (Fabric API не требуется)**
 
 Лицензия MIT — пользуйтесь, форкайте, кладите в сборки.

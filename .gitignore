@@ -29,6 +29,7 @@ versions/*/src/
 # Local server verification caches & logs
 test/runs/
 test/server-cache/
+build_*.log
 
 # Java crash dumps
 hs_err_*.log
